@@ -306,6 +306,6 @@ Platform, so keep your IDE up to date (Visual Studio 17.14 or later).
 
 [aoc]: https://adventofcode.com
 [dotnet]: https://dotnet.microsoft.com/download
-[demo]: https://github.com/pBouillon/dotnet-advent-of-code-template/blob/main/src/AdventOfCode.Usage
+[demo]: https://codeberg.org/pbouillon/dotnet-advent-of-code-template/blob/main/src/AdventOfCode.Usage
 [guidelines]: https://www.reddit.com/r/adventofcode/wiki/faqs/automation
 [cookie-image]: https://user-images.githubusercontent.com/22640284/205501479-31e2e5ef-d50e-43f8-8a45-4741a473861c.png

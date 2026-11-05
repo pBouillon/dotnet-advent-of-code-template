@@ -12,7 +12,7 @@ internal static class UserAgentResolver
     /// Identifies this template and links to its repository.
     /// </summary>
     private const string ToolName =
-        "dotnet-advent-of-code-template (+https://github.com/pBouillon/dotnet-advent-of-code-template)";
+        "dotnet-advent-of-code-template (+https://codeberg.org/pbouillon/dotnet-advent-of-code-template)";
 
     /// <summary>
     /// Contact sources by priority, highest first; a source returns <c>null</c> when it has nothing.
