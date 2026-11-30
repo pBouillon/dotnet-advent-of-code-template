@@ -8,11 +8,13 @@ statement, and run it from your IDE.
 
 - **Checks each step separately.** Parsing, the puzzle's example and your real
   answer are three tests per part, so a failure tells you which step is wrong.
+  Once a part is solved, its tests are skipped: it is never run again.
 - **Fetches your input once.** It is downloaded with your session cookie,
   saved next to your solver and never requested again. You can also point to a
   file you saved yourself.
-- **Skips what isn't ready.** A part you haven't started, or an input you
-  don't have: those tests are skipped and the others still run.
+- **Skips what isn't needed.** A part you haven't started, a part you already
+  solved, or an input you don't have: those tests are skipped and the others
+  still run.
 - **Works with your IDE.** It is a regular xUnit v3 project: set breakpoints,
   run a single test, re-run on save.
 
@@ -86,23 +88,46 @@ public sealed class SolverTest : TestEngine<Solver, int[], int>
         .ParsedAs([199, 200, 208, 210, 200, 207, 240, 269, 260, 263])
         // The example's expected answer
         .ExpectsResult(7)
-        // The answer for your own input, once Advent of Code accepted it
-        .WithTheActualSolutionBeing(0);
+        // The answer for your own input: leave it as default until Advent of
+        // Code accepts your answer
+        .WithTheActualSolutionBeing(default);
 
     public override Puzzle PartTwo => PuzzleBuilder
         // Gives the parsed example directly, which skips the parsing test
         .FromParsedInput([199, 200, 208, 210, 200, 207, 240, 269, 260, 263])
         .ExpectsResult(5)
-        .WithTheActualSolutionBeing(0);
+        .WithTheActualSolutionBeing(default);
 }
 ```
 
-Fill in `WithTheActualSolutionBeing` once Advent of Code accepts your answer.
-Until then that one test fails, while the Parsing and Example tests already
-tell you whether you are on the right track.
-
 You can also create the `Puzzle` directly, with an `Example` (`RawInput`,
 `Input`, `Result`) and a `Solution`. `RawInput` enables the parsing test.
+
+### When the tests run
+
+The tests of a part guide you until you find its answer, then stop running, so
+a part you already solved is never run again.
+
+While the solution is `default` (`0` for an `int`), the tests run in this
+order, and each one tells you whether the previous step was right:
+
+1. **Parsing** checks that `ParseInput` turns the example's raw lines into the
+   parsed input you expect.
+2. **Example** checks your solver against the example's expected answer.
+3. **Solution** runs your solver on your own input and fails on purpose, to
+   show you the answer it found:
+
+```text
+Solver - Your solution is 1696. If this is the correct answer, set it with WithTheActualSolutionBeing(...)
+```
+
+Once Advent of Code accepts that answer, put it in place of the default:
+
+```csharp
+.WithTheActualSolutionBeing(1696);
+```
+
+From then on, all the tests of that part are skipped.
 
 ## Getting your input
 
@@ -118,6 +143,9 @@ Parsing and example tests never need the input. When it isn't available (no
 file, and no cookie to download it), only the solution tests are skipped, with
 a message telling you why. If a download was attempted and failed, the test
 fails instead.
+
+Once a part has its solution set, its tests are skipped, so its input is
+neither downloaded nor read anymore.
 
 ### Setting your cookie
 
@@ -190,12 +218,16 @@ Variable expansion and multi-line values aren't supported.
 
 ## Skipping tests
 
-Stuck on a part? Skip all of its tests with `ShouldSkipTests = true` on the
-`Puzzle`, or `skipTests: true` at the end of the builder:
+Not ready to run a part, such as a Part Two that isn't unlocked yet? Skip all
+of its tests with `ShouldSkipTests = true` on the `Puzzle`, or `skipTests: true`
+at the end of the builder:
 
 ```csharp
-.WithTheActualSolutionBeing(5, skipTests: true)
+.WithTheActualSolutionBeing(default, skipTests: true)
 ```
+
+This only matters while the part has no solution: once it is set, the tests of
+that part are skipped anyway.
 
 ## FAQ
 
@@ -249,6 +281,19 @@ Where are my inputs stored?
 
 Both are ignored by git, as long as they are named `input*.txt`. To download
 an input again, delete its file and run your tests.
+
+</details>
+
+<details>
+<summary>
+My solution test fails!
+</summary>
+
+While a part has no solution (`default`), its solution test fails on purpose
+and the message gives the answer your solver found. If Advent of Code accepts
+it, set it with `WithTheActualSolutionBeing(...)` and the tests of that part
+will be skipped from then on. If it doesn't, your solver is still wrong: the
+Parsing and Example tests tell you where to look first.
 
 </details>
 

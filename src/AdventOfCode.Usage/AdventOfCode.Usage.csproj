@@ -11,13 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../AdventOfCode.Commons/AdventOfCode.Commons.csproj" />
+    <Using Include="AdventOfCode.Commons" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="**/*.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <ProjectReference Include="../AdventOfCode.Commons/AdventOfCode.Commons.csproj" />
   </ItemGroup>
 
 </Project>

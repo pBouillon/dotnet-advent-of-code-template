@@ -1,15 +1,14 @@
-﻿using AdventOfCode.Commons;
-
-namespace AdventOfCode.Usage.WithLocalInput;
+﻿namespace AdventOfCode.Usage.WithLocalInput;
 
 /// <summary>
 /// Example of how to test the <see cref="Solver{TInput, TResult}"/>
 ///
-/// For each part of the puzzle, we can specify what the example is and what solution it as, along with the
-/// expected solution for our puzzle input
+/// For each part of the puzzle, we can specify the example, the result it expects and the actual solution for our
+/// puzzle input. While the solution is <c>default</c>, all the tests run and the solution test fails on purpose to
+/// show the answer our solver found; once it is set, all the tests of the part are skipped
 /// </summary>
 public sealed class LocalInputSolverTest
-    : TestEngine<Solver, int[], int>
+    : TestEngine<LocalInputSolver, int[], int>
 {
     public override Puzzle PartOne => PuzzleBuilder
         .FromInput(["1", "2", "3"])
@@ -20,5 +19,5 @@ public sealed class LocalInputSolverTest
     public override Puzzle PartTwo => PuzzleBuilder
         .FromParsedInput([1, 2, 3])
         .ExpectsResult(6)
-        .WithTheActualSolutionBeing(15);
+        .WithTheActualSolutionBeing(default);
 }
